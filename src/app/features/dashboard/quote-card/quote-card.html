@@ -1,0 +1,6 @@
+ @if (quote(); as q) {                       <!-- @if (quote(); as q) {	If the box has a quote, call it q and show this part -->
+  <blockquote>“{{ q.quote }}”</blockquote>    <!-- {{ q.quote }}	Print the quote text. {{ }} = put this value on the page. -->
+  <p>— {{ q.author }}</p>                      <!-- {{ q.author }}	Print the author's name -->
+} @else {
+  <p>Loading quote...</p>                      <!-- <p>Loading quote...</p>	Shown for the moment before the quote arrives -->
+}
