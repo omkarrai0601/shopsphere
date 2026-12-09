@@ -1,0 +1,38 @@
+.not-found {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.code {
+  font-size: 64px;
+  font-weight: 700;
+  color: #4f46e5;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.actions button,
+.actions a {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #4f46e5;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.actions button {
+  background: #ffffff;
+  color: #4f46e5;
+}
+
+.actions a {
+  background: #4f46e5;
+  color: #ffffff;
+}
