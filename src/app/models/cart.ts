@@ -1,4 +1,3 @@
-
 export interface CartLine {
   productId: number;
   title: string;
@@ -6,16 +5,15 @@ export interface CartLine {
   discountPercentage: number;
   thumbnail: string;
   quantity: number;
-  stock: number;     
-  minQty: number;    
+  stock: number;
+  minQty: number;
 }
 
-// send to place an order 
+// send to place an order
 export interface AddCartRequest {
   userId: number;
-  products: { id: number; quantity: number }[];   
+  products: { id: number; quantity: number }[];
 }
-
 
 export interface CartProduct {
   id: number;

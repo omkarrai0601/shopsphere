@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';  // provideHttpClientTesting()	Replace the internet with a fake internet. No request leaves your computer.
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'; // provideHttpClientTesting()	Replace the internet with a fake internet. No request leaves your computer.
 import { QuoteApi } from './quote-api';
 import { API_BASE_URL } from '../../core/http/api.tokens';
 import { Quote } from '../../models/quote';
@@ -14,11 +14,11 @@ describe('QuoteApi', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: API_BASE_URL, useValue: 'https://fake-api.test' },   // { provide: API_BASE_URL, useValue: 'https://fake-api.test' }	Answer API_BASE_URL with a fake address.
+        { provide: API_BASE_URL, useValue: 'https://fake-api.test' }, // { provide: API_BASE_URL, useValue: 'https://fake-api.test' }	Answer API_BASE_URL with a fake address.
       ],
     });
     service = TestBed.inject(QuoteApi);
-    httpMock = TestBed.inject(HttpTestingController);  
+    httpMock = TestBed.inject(HttpTestingController);
   });
 
   afterEach(() => {
@@ -37,8 +37,8 @@ describe('QuoteApi', () => {
 
     const req = httpMock.expectOne('https://fake-api.test/quotes/random');
     expect(req.request.method).toBe('GET');
-    req.flush(fakeQuote);             
+    req.flush(fakeQuote);
 
-    expect(result).toEqual(fakeQuote);    
+    expect(result).toEqual(fakeQuote);
   });
 });

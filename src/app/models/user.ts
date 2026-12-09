@@ -1,8 +1,7 @@
-
 export type UserRole = 'admin' | 'moderator' | 'user';
 
 export interface Address {
-  address: string;      
+  address: string;
   city: string;
   state: string;
   stateCode: string;
@@ -10,7 +9,7 @@ export interface Address {
   country: string;
 }
 
-// The logged in user 
+// The logged in user
 export interface AuthUser {
   id: number;
   username: string;
@@ -20,6 +19,6 @@ export interface AuthUser {
   gender: string;
   image: string;
   phone: string;
-  role: UserRole;       
-  address: Address;     
+  role: UserRole;
+  address: Address;
 }

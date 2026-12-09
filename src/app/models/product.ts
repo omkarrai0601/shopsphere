@@ -1,10 +1,8 @@
-
 export interface ProductDimensions {
   width: number;
   height: number;
   depth: number;
 }
-
 
 export interface ProductReview {
   rating: number;
@@ -14,14 +12,12 @@ export interface ProductReview {
   reviewerEmail: string;
 }
 
-
 export interface ProductMeta {
   createdAt: string;
   updatedAt: string;
   barcode: string;
   qrCode: string;
 }
-
 
 export interface Product {
   id: number;
@@ -32,22 +28,21 @@ export interface Product {
   discountPercentage: number;
   rating: number;
   stock: number;
-  tags: string[];                 
-  brand?: string;                 
+  tags: string[];
+  brand?: string;
   sku: string;
   weight: number;
-  dimensions: ProductDimensions;  
+  dimensions: ProductDimensions;
   warrantyInformation: string;
   shippingInformation: string;
   availabilityStatus: string;
-  reviews: ProductReview[];       
+  reviews: ProductReview[];
   returnPolicy: string;
   minimumOrderQuantity: number;
   meta: ProductMeta;
   thumbnail: string;
   images: string[];
 }
-
 
 export type ProductListItem = Pick<
   Product,
