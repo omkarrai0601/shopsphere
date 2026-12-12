@@ -6,6 +6,8 @@ import { of } from 'rxjs';
 import { routes } from './app.routes';
 import { AppTitleStrategy } from './core/layout/app-title-strategy';
 import { QuoteApi } from './features/dashboard/quote-api';
+import { signal } from '@angular/core';
+import { AuthStore } from './core/auth/auth-store';
 
 describe('App routes', () => {
   beforeEach(() => {
@@ -18,6 +20,7 @@ describe('App routes', () => {
         provideRouter(routes),
         { provide: TitleStrategy, useClass: AppTitleStrategy },
         { provide: QuoteApi, useValue: fakeQuoteApi },
+        { provide: AuthStore, useValue: { isLoggedIn: signal(true) } },
       ],
     });
   });

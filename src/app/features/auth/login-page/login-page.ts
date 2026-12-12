@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthStore } from '../../../core/auth/auth-store';
 import { Autofocus } from '../../../shared/directives/autofocus';
+import { safeReturnUrl } from '../../../core/auth/return-url';
 
 @Component({
   selector: 'app-login-page',
@@ -15,6 +16,7 @@ import { Autofocus } from '../../../shared/directives/autofocus';
 export class LoginPage {
   private readonly auth = inject(AuthStore);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   protected readonly form = new FormGroup({
     username: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -43,7 +45,10 @@ export class LoginPage {
     const { username, password, remember } = this.form.getRawValue();
 
     this.auth.login(username, password, remember).subscribe({
-      next: () => this.router.navigateByUrl('/dashboard'),
+      next: () => {
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        this.router.navigateByUrl(safeReturnUrl(returnUrl));
+      },
       error: (error: unknown) => {
         this.errorMessage.set(this.messageFor(error));
         this.form.controls.password.reset();

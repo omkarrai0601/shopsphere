@@ -1,15 +1,19 @@
 import { Routes } from '@angular/router';
 import { Shell } from './core/layout/shell/shell';
+import { authGuard } from './core/auth/auth-guard';
+import { guestGuard } from './core/auth/guest-guard';
 
 export const routes: Routes = [
   {
     path: 'login',
     title: 'Sign in',
+    canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/login-page/login-page').then((m) => m.LoginPage),
   },
   {
     path: '',
     component: Shell,
+    canMatch: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {

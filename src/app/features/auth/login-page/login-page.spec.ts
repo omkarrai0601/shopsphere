@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { LoginPage } from './login-page';
 import { AuthStore } from '../../../core/auth/auth-store';
@@ -11,17 +11,20 @@ describe('LoginPage', () => {
   let page: HTMLElement;
   const fakeAuth = { status: signal('anonymous'), login: vi.fn() };
   const fakeRouter = { navigateByUrl: vi.fn() };
+  const fakeRoute = { snapshot: { queryParamMap: convertToParamMap({}) } };
 
   beforeEach(async () => {
     fakeAuth.login.mockReset();
     fakeAuth.login.mockReturnValue(of({}));
     fakeRouter.navigateByUrl.mockReset();
+    fakeRoute.snapshot.queryParamMap = convertToParamMap({});
 
     await TestBed.configureTestingModule({
       imports: [LoginPage],
       providers: [
         { provide: AuthStore, useValue: fakeAuth },
         { provide: Router, useValue: fakeRouter },
+        { provide: ActivatedRoute, useValue: fakeRoute },
       ],
     }).compileComponents();
 
@@ -67,6 +70,24 @@ describe('LoginPage', () => {
     await clickSignIn();
 
     expect(fakeAuth.login).toHaveBeenCalledWith('emilys', 'emilyspass', false);
+    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/dashboard');
+  });
+
+  it('after login, goes back to the returnUrl from the address bar', async () => {
+    fakeRoute.snapshot.queryParamMap = convertToParamMap({ returnUrl: '/products' });
+    type('username', 'emilys');
+    type('password', 'emilyspass');
+    await clickSignIn();
+
+    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/products');
+  });
+
+  it('ignores a returnUrl that points to another website', async () => {
+    fakeRoute.snapshot.queryParamMap = convertToParamMap({ returnUrl: 'https://evil.com' });
+    type('username', 'emilys');
+    type('password', 'emilyspass');
+    await clickSignIn();
+
     expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/dashboard');
   });
 
