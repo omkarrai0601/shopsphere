@@ -50,12 +50,11 @@ describe('AuthApi', () => {
     expect(result?.accessToken).toBe('access-123');
   });
 
-  it('me() sends a GET with the access token in the Authorization header', () => {
-    api.me('access-123').subscribe();
+  it('me() sends a GET to /auth/me', () => {
+    api.me().subscribe();
 
     const req = httpMock.expectOne('https://fake-api.test/auth/me');
     expect(req.request.method).toBe('GET');
-    expect(req.request.headers.get('Authorization')).toBe('Bearer access-123');
     req.flush({});
   });
 

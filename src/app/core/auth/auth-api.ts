@@ -1,6 +1,6 @@
 //Services fetch, components show.
 
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { APP_CONFIG } from '../config/app-config';
@@ -23,9 +23,8 @@ export class AuthApi {
     return this.http.post<LoginResponse>(`${this.baseUrl}/auth/login`, body);
   }
 
-  me(accessToken: string): Observable<AuthUser> {
-    const headers = new HttpHeaders({ Authorization: `Bearer ${accessToken}` });
-    return this.http.get<AuthUser>(`${this.baseUrl}/auth/me`, { headers });
+  me(): Observable<AuthUser> {
+    return this.http.get<AuthUser>(`${this.baseUrl}/auth/me`);
   }
 
   refresh(refreshToken: string): Observable<TokenPair> {

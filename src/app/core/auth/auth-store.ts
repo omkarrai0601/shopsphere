@@ -39,7 +39,7 @@ export class AuthStore {
       tap((res) =>
         this.saveTokens({ accessToken: res.accessToken, refreshToken: res.refreshToken }),
       ),
-      switchMap((res) => this.api.me(res.accessToken)),
+      switchMap(() => this.api.me()),
       tap((user) => {
         this._user.set(user);
         this._status.set('authenticated');
@@ -51,7 +51,6 @@ export class AuthStore {
     );
   }
 
-  /** Log out - forget the user and delete the tokens everywhere. */
   logout(): void {
     this.clearSession();
   }
